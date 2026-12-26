@@ -11,7 +11,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
-import redis.clients.jedis.JedisPooled;
+import redis.clients.jedis.RedisClient;
 import redis.clients.jedis.exceptions.JedisException;
 
 public final class PaperLogin extends JavaPlugin {
@@ -21,14 +21,14 @@ public final class PaperLogin extends JavaPlugin {
     private static final String WEB_PREFIX = "paperlogin:web:";
 
     private final SecureRandom random = new SecureRandom();
-    private JedisPooled redis;
+    private RedisClient redis;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
         var config = getConfig();
         var password = config.getString("redis.password", "");
-        redis = new JedisPooled(
+        redis = RedisClient.create(
                 config.getString("redis.host", "localhost"),
                 config.getInt("redis.port", 6379),
                 null,
