@@ -19,3 +19,6 @@ updates:
     groups:
       all:
         patterns: ["*"]
+    ignore:
+      # Newer versions need Java 25 and drop Minecraft 1.21 servers.
+      - dependency-name: "io.papermc.paper:paper-api"
