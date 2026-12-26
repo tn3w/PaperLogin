@@ -5,7 +5,7 @@ api-version: '1.21'
 description: Log in to a website with your Minecraft account
 authors: [TN3W]
 libraries:
-  - redis.clients:jedis:5.2.0
+  - redis.clients:jedis:8.1.0
 commands:
   login:
     description: Generate a login code for website login
