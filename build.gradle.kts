@@ -12,8 +12,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.21.3-R0.1-SNAPSHOT")
-    compileOnly("redis.clients:jedis:5.2.0")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.277-stable")
+    compileOnly("redis.clients:jedis:8.1.0")
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
